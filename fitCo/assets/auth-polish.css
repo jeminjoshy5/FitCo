@@ -1,0 +1,29 @@
+/* =====================================================================
+   FITCO — shared polish for login / signup / OTP / password pages
+   (loaded after each page's own CSS; same theme and colours)
+   ===================================================================== */
+:root{ --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+
+button[type="submit"], .back-btn, .resend-btn, .otp-resend button{
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), opacity 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+button[type="submit"]:active:not(:disabled){ transform:scale(0.97); }
+
+/* Inputs: one focus treatment, and a gentle red edge only after the user has interacted */
+input:not([type="file"]):not([type="hidden"]), textarea, select{
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+input:not([type="file"]):focus, textarea:focus, select:focus{ box-shadow:0 0 0 3px rgba(23,20,15,0.10); }
+input:user-invalid, textarea:user-invalid, select:user-invalid{ border-color:rgba(179,65,58,0.55) !important; }
+input:user-invalid:focus, textarea:user-invalid:focus{ box-shadow:0 0 0 3px rgba(179,65,58,0.12) !important; }
+
+:where(a, button, input, select, textarea):focus-visible{ outline:2px solid var(--ink, #17140f); outline-offset:2px; }
+
+/* Touch screens: no sticky hover colours after a tap */
+@media (hover:none){
+  button[type="submit"]:hover{ background:var(--accent, #17140f); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  button[type="submit"]:active, .back-btn:active{ transform:none; }
+}
