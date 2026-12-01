@@ -9,6 +9,7 @@ if (!isset($_SESSION['user'])) {
 
 $full_name = $_SESSION['user']['full_name'];
 $first_name = explode(' ', trim($full_name))[0];
+<<<<<<< HEAD
 $user_id = (int) $_SESSION['user']['user_id'];
 
 // Saved BMI history, newest first
@@ -27,6 +28,8 @@ while ($res && $row = mysqli_fetch_assoc($res)) {
     ];
 }
 $returning = count($history) > 0;
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -37,9 +40,15 @@ $returning = count($history) > 0;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 <link rel="stylesheet" href="bmi.css?v=<?php echo @filemtime(__DIR__ . '/bmi.css'); ?>">
 </head>
 <body class="<?php echo $returning ? 'is-returning' : ''; ?>">
+=======
+<link rel="stylesheet" href="bmi.css">
+</head>
+<body>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 
   <header class="topbar">
     <div class="topbar-inner">
@@ -52,13 +61,18 @@ $returning = count($history) > 0;
         </span>
         <span class="brand-name">FITCO</span>
       </div>
+<<<<<<< HEAD
       <a class="skip-link" href="../home/home.php"><?php echo $returning ? '&larr; Back to dashboard' : 'Skip for now &rarr;'; ?></a>
+=======
+      <a class="skip-link" href="../home/home.php">Skip for now &rarr;</a>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     </div>
   </header>
 
   <main class="page">
 
     <section class="intro reveal">
+<<<<<<< HEAD
       <?php if ($returning): ?>
         <span class="step-tag">BMI Tracker</span>
         <h1>Hi <?php echo htmlspecialchars($first_name); ?>, log a new BMI reading.</h1>
@@ -72,6 +86,13 @@ $returning = count($history) > 0;
 
     <div class="bmi-layout">
 
+=======
+      <span class="step-tag">Step 1 of 2</span>
+      <h1>Welcome, <?php echo htmlspecialchars($first_name); ?>. Let's log your BMI.</h1>
+      <p class="sub">Move the sliders or type your numbers in — we'll do the rest.</p>
+    </section>
+
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     <section class="bmi-card reveal">
 
       <div class="measure-grid">
@@ -152,6 +173,7 @@ $returning = count($history) > 0;
 
     </section>
 
+<<<<<<< HEAD
     <!-- HISTORY -->
     <section class="history reveal" id="historySection" aria-labelledby="historyTitle">
       <div class="history-head">
@@ -212,5 +234,10 @@ $returning = count($history) > 0;
 
   <script>window.BMI_HISTORY = <?php echo json_encode($history, JSON_HEX_TAG | JSON_HEX_AMP); ?>;</script>
   <script src="bmi.js?v=<?php echo @filemtime(__DIR__ . '/bmi.js'); ?>"></script>
+=======
+  </main>
+
+  <script src="bmi.js"></script>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 </body>
 </html>

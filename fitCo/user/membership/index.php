@@ -23,6 +23,7 @@ if ($r && mysqli_num_rows($r) > 0) {
     $daysLeft = days_until($membership['end_date']);
 }
 
+<<<<<<< HEAD
 // Full history (shown on the right), newest first
 $history = [];
 $r = mysqli_query($con, "SELECT mm.membership_id, mm.start_date, mm.end_date, mm.status, mm.is_renewal,
@@ -36,6 +37,11 @@ $r = mysqli_query($con, "SELECT mm.membership_id, mm.start_date, mm.end_date, mm
 while ($r && $row = mysqli_fetch_assoc($r)) { $history[] = $row; }
 $totalPaid = 0;
 foreach ($history as $hrow) { if ($hrow['pay_status'] === 'paid') $totalPaid += (float) $hrow['paid_amount']; }
+=======
+$historyCount = 0;
+$r = mysqli_query($con, "SELECT COUNT(*) c FROM memberships WHERE member_id=$member_id");
+$historyCount = (int) (mysqli_fetch_assoc($r)['c'] ?? 0);
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 
 require __DIR__ . "/../includes/layout-top.php";
 ?>
@@ -45,6 +51,12 @@ require __DIR__ . "/../includes/layout-top.php";
     <h2>Your membership</h2>
     <p class="section-sub">Plan, benefits, and renewal status at <?php echo h($gym['gym_name']); ?>.</p>
   </div>
+<<<<<<< HEAD
+=======
+  <?php if ($historyCount > 0): ?>
+    <a class="btn" href="history.php">Membership history</a>
+  <?php endif; ?>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 </div>
 
 <?php if (!$membership): ?>
@@ -70,7 +82,12 @@ require __DIR__ . "/../includes/layout-top.php";
   </div>
   <?php endif; ?>
 
+<<<<<<< HEAD
   <section class="split-2">
+=======
+  <section class="panels">
+
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     <div class="panel-card reveal" style="animation-delay:0.1s">
       <div class="panel-head">
         <h2><?php echo h($membership['plan_name']); ?></h2>
@@ -100,6 +117,7 @@ require __DIR__ . "/../includes/layout-top.php";
       </div>
     </div>
 
+<<<<<<< HEAD
     <div class="panel-card reveal" id="history" style="animation-delay:0.14s">
       <div class="panel-head">
         <div>
@@ -131,6 +149,8 @@ require __DIR__ . "/../includes/layout-top.php";
       </ol>
     </div>
 
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
   </section>
 
 <?php endif; ?>

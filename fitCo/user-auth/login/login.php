@@ -40,8 +40,12 @@ if (isset($_POST['sub'])) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 <link rel="stylesheet" href="login.css?v=<?php echo @filemtime(__DIR__ . '/login.css'); ?>">
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/assets/auth-polish.css?v=<?php echo @filemtime(__DIR__ . '/../../assets/auth-polish.css'); ?>">
+=======
+<link rel="stylesheet" href="login.css">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 </head>
 <body>
 

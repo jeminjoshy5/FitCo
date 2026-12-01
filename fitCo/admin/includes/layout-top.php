@@ -1,6 +1,10 @@
 <?php
 // Expects $pageTitle and $activeNav to be set by the including page.
+<<<<<<< HEAD
 // $activeNav is one of: dashboard, gyms, users, locations
+=======
+// $activeNav is one of: dashboard, gyms, users
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 $pageTitle = $pageTitle ?? 'Dashboard';
 $activeNav = $activeNav ?? 'dashboard';
 
@@ -8,7 +12,10 @@ $navItems = [
     'dashboard' => ['label' => 'Dashboard', 'href' => '/mini-projectTEMP/fitCo/admin/home/home.php'],
     'gyms'      => ['label' => 'Gyms',      'href' => '/mini-projectTEMP/fitCo/admin/gyms/index.php'],
     'users'     => ['label' => 'Users',     'href' => '/mini-projectTEMP/fitCo/admin/users/index.php'],
+<<<<<<< HEAD
     'locations' => ['label' => 'Locations', 'href' => '/mini-projectTEMP/fitCo/admin/locations/index.php'],
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 ];
 
 $flash = flash_get();
@@ -22,8 +29,12 @@ $flash = flash_get();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/admin/includes/admin.css?v=<?php echo @filemtime(__DIR__ . '/../../admin/includes/admin.css'); ?>">
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/assets/ui-polish.css?v=<?php echo @filemtime(__DIR__ . '/../../assets/ui-polish.css'); ?>">
+=======
+<link rel="stylesheet" href="/mini-projectTEMP/fitCo/admin/includes/admin.css">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 </head>
 <body>
 

@@ -11,7 +11,11 @@ $navItems = [
     'payments'   => ['label' => 'Payments',       'href' => '/mini-projectTEMP/fitCo/user/payments/index.php'],
     'attendance' => ['label' => 'Attendance',     'href' => '/mini-projectTEMP/fitCo/user/attendance/index.php'],
     'trainer'    => ['label' => 'Trainer',        'href' => '/mini-projectTEMP/fitCo/user/trainer/index.php'],
+<<<<<<< HEAD
     // 'workout'    => ['label' => 'Workout Plan',   'href' => '/mini-projectTEMP/fitCo/user/workout/index.php'],
+=======
+    'workout'    => ['label' => 'Workout Plan',   'href' => '/mini-projectTEMP/fitCo/user/workout/index.php'],
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     'bmi'        => ['label' => 'BMI Tracker',    'href' => '/mini-projectTEMP/fitCo/user/bmi/bmi.php'],
     'split'      => ['label' => 'Workout Split',  'href' => '/mini-projectTEMP/fitCo/user/split/split.php'],
 ];
@@ -33,8 +37,12 @@ $flash = flash_get();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/user/includes/user.css?v=<?php echo @filemtime(__DIR__ . '/../../user/includes/user.css'); ?>">
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/assets/ui-polish.css?v=<?php echo @filemtime(__DIR__ . '/../../assets/ui-polish.css'); ?>">
+=======
+<link rel="stylesheet" href="/mini-projectTEMP/fitCo/user/includes/user.css">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 </head>
 <body>
 
@@ -60,6 +68,7 @@ $flash = flash_get();
       </nav>
 
       <div class="sidebar-foot">
+<<<<<<< HEAD
         <a class="logout-btn" href="?logout=1" title="Log out">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
@@ -68,6 +77,13 @@ $flash = flash_get();
           </svg>
           <span>Log out</span>
         </a>
+=======
+        <div class="gym-chip">
+          <span class="gym-chip-dot" aria-hidden="true"></span>
+          <span class="gym-chip-name"><?php echo $gym ? h($gym['gym_name']) : 'No gym linked'; ?></span>
+        </div>
+        <a class="logout-link" href="?logout=1">Log out</a>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
       </div>
     </aside>
 
@@ -76,6 +92,7 @@ $flash = flash_get();
       <header class="topbar">
         <div class="topbar-inner">
           <h1 class="topbar-title"><?php echo h($pageTitle); ?></h1>
+<<<<<<< HEAD
           <?php if ($gym): ?>
             <span class="topbar-gym" title="Your gym">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -91,6 +108,9 @@ $flash = flash_get();
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
             </svg>
           </a>
+=======
+          <span class="today"><?php echo date('D, j M · g:i A'); ?></span>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         </div>
       </header>
 

@@ -453,6 +453,7 @@ input[type="password"]::-ms-clear {
   width: 100%;
 }
 
+<<<<<<< HEAD
 
 /* ---------- District / Place (side-by-side selects) ---------- */
 .signup-form .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
@@ -482,3 +483,5 @@ input[type="password"]::-ms-clear {
 .signup-form .two-col label{ margin-bottom:2px; }
 .signup-form textarea{ vertical-align:top; }   /* removes stray inline gap under the address box */
 .signup-form select:invalid{ font-family:var(--mono); font-size:13px; }
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29

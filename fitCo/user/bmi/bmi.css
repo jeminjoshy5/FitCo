@@ -413,6 +413,7 @@ body{
   .reveal, .result.is-visible{ animation:none !important; opacity:1 !important; transform:none !important; }
   .ruler-marker, #dialNeedle, .bmi-range-bar-marker{ transition:none !important; }
 }
+<<<<<<< HEAD
 
 /* ---------- HISTORY ---------- */
 .history{
@@ -527,3 +528,5 @@ body.is-returning .stat-value{ font-size:20px; }
 .del-btn:active{ transform:scale(0.95); }
 .reveal{ animation-duration:0.3s; animation-timing-function:var(--ease-out); }
 @media (hover:none){ .del-btn:hover{ color:var(--muted); border-color:var(--rule); } }
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29

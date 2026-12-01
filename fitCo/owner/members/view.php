@@ -34,6 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['assign_plan'])) {
     $pr = mysqli_query($con, "SELECT * FROM membership_plans WHERE plan_id=$plan_id AND gym_id=$gym_id AND status='active'");
     $plan = $pr ? mysqli_fetch_assoc($pr) : null;
 
+<<<<<<< HEAD
     $activeRow = mysqli_fetch_assoc(mysqli_query($con, "SELECT end_date FROM memberships WHERE member_id=$id AND status='active' AND end_date >= CURDATE() ORDER BY end_date DESC LIMIT 1"));
 
     if (!$plan) {
@@ -44,6 +45,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['assign_plan'])) {
         $errors[] = "Select a valid payment status.";
     } elseif ($activeRow) {
         $errors[] = "This member already has an active plan until " . date('d M Y', strtotime($activeRow['end_date'])) . ". Use Renewals to extend it.";
+=======
+    if (!$plan) {
+        $errors[] = "Select a valid membership plan.";
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     } else {
         $start = date('Y-m-d');
         $end   = date('Y-m-d', strtotime("+{$plan['duration_days']} days", strtotime($start)));
@@ -70,6 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_workout'])) {
     $details = trim($_POST['details'] ?? '');
     $wtrainer = $_POST['trainer_id'] ?? '';
 
+<<<<<<< HEAD
     $trainerOk = true;
     if ($wtrainer !== '') {
         $tr0 = ctype_digit((string) $wtrainer) ? (int) $wtrainer : 0;
@@ -82,6 +88,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_workout'])) {
         $errors[] = "Workout details must be 5000 characters or fewer.";
     } elseif (!$trainerOk) {
         $errors[] = "Select a trainer from your gym.";
+=======
+    if ($title === '') {
+        $errors[] = "Workout plan title is required.";
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     } else {
         $t = esc($con, $title);
         $d = esc($con, $details);
@@ -336,7 +346,11 @@ require __DIR__ . "/../includes/layout-top.php";
         <input type="hidden" name="add_workout" value="1">
         <div class="field">
           <label for="wtitle">Title</label>
+<<<<<<< HEAD
           <input class="input" type="text" id="wtitle" name="title" minlength="3" maxlength="150" placeholder="e.g. Push / Pull / Legs" required>
+=======
+          <input class="input" type="text" id="wtitle" name="title" placeholder="e.g. Push / Pull / Legs" required>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         </div>
         <div class="field">
           <label for="wtrainer">Trainer</label>
@@ -349,7 +363,11 @@ require __DIR__ . "/../includes/layout-top.php";
         </div>
         <div class="field">
           <label for="wdetails">Details</label>
+<<<<<<< HEAD
           <textarea class="input" id="wdetails" name="details" maxlength="5000" placeholder="Exercises, sets/reps, notes…"></textarea>
+=======
+          <textarea class="input" id="wdetails" name="details" placeholder="Exercises, sets/reps, notes…"></textarea>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         </div>
         <div class="form-actions">
           <button class="btn btn--primary" type="submit">Add workout plan</button>

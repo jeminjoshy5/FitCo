@@ -74,7 +74,10 @@ require __DIR__ . "/../includes/layout-top.php";
   <?php if (!$pendingGyms): ?>
     <div class="empty-state">No gyms are waiting for approval right now.</div>
   <?php else: ?>
+<<<<<<< HEAD
     <div class="table-scroll">
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     <table class="data">
       <thead>
         <tr><th>Gym</th><th>Owner</th><th>Email</th><th>Applied</th><th></th></tr>
@@ -86,12 +89,19 @@ require __DIR__ . "/../includes/layout-top.php";
             <td><?php echo h($g['owner_name']); ?></td>
             <td><?php echo h($g['gym_email']); ?></td>
             <td><?php echo fmt_date($g['created_at']); ?></td>
+<<<<<<< HEAD
             <td class="actions-cell"><div class="row-actions"><a href="../gyms/view.php?id=<?php echo (int) $g['gym_id']; ?>">Review</a></div></td>
+=======
+            <td class="row-actions"><a href="../gyms/view.php?id=<?php echo (int) $g['gym_id']; ?>">Review</a></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
         <?php endforeach; ?>
       </tbody>
     </table>
+<<<<<<< HEAD
     </div>
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
   <?php endif; ?>
 </div>
 

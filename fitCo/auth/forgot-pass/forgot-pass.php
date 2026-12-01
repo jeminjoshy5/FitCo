@@ -5,9 +5,14 @@ include("../../assets/db.php");
 $error = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['email'])) {
+<<<<<<< HEAD
     $email = trim($_POST['email']);
     $email_esc = mysqli_real_escape_string($con, $email);
     $query  = "SELECT * FROM gym WHERE gym_email='$email_esc'";
+=======
+    $email=$_POST['email'];
+    $query  = "SELECT * FROM gym WHERE gym_email='$email'";
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     $result = mysqli_query($con, $query);
 
     if ($result && mysqli_num_rows($result) > 0) {
@@ -30,8 +35,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['email'])) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 <link rel="stylesheet" href="forgot-pass.css?v=<?php echo @filemtime(__DIR__ . '/forgot-pass.css'); ?>">
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/assets/auth-polish.css?v=<?php echo @filemtime(__DIR__ . '/../../assets/auth-polish.css'); ?>">
+=======
+<link rel="stylesheet" href="forgot-pass.css">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 </head>
 <body>
 

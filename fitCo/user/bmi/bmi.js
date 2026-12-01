@@ -201,12 +201,17 @@
       .then(function (res) { return res.json(); })
       .then(function (data) {
         if (data && data.success) {
+<<<<<<< HEAD
           saveStatus.textContent = 'Saved — added to your history.';
           nextBtn.hidden = false;
           if (data.record) {
             history.unshift(data.record);
             renderHistory(data.record.bmi_id);
           }
+=======
+          saveStatus.textContent = 'Saved to your profile.';
+          nextBtn.hidden = false;
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         } else {
           saveStatus.textContent = (data && data.message) ? data.message : 'Could not save right now — you can still continue.';
           saveStatus.classList.add('is-error');
@@ -221,6 +226,7 @@
     resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
+<<<<<<< HEAD
   // ---------- History ----------
   var history = Array.isArray(window.BMI_HISTORY) ? window.BMI_HISTORY : [];
   var historyCount = document.getElementById('historyCount');
@@ -384,6 +390,8 @@
     resizeTimer = setTimeout(function () { if (history.length > 1) renderChart(); }, 150);
   });
 
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
   nextBtn.addEventListener('click', function () {
     window.location.href = '../split/split.php';
   });

@@ -5,6 +5,7 @@ $activeNav = 'attendance';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['check_in'])) {
     $mid = (int) $_POST['member_id'];
+<<<<<<< HEAD
     $owns = mysqli_fetch_assoc(mysqli_query($con, "SELECT member_id, full_name, status FROM members WHERE member_id=$mid AND gym_id=$gym_id"));
     $hasPlan = $owns ? mysqli_fetch_assoc(mysqli_query($con, "SELECT membership_id FROM memberships WHERE member_id=$mid AND status='active' AND start_date <= CURDATE() AND end_date >= CURDATE() LIMIT 1")) : null;
     if (!$owns) {
@@ -14,12 +15,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['check_in'])) {
     } elseif (!$hasPlan) {
         flash_set('error', $owns['full_name'] . ' has no active membership today — renew or assign a plan first.');
     } else {
+=======
+    $owns = mysqli_fetch_assoc(mysqli_query($con, "SELECT member_id FROM members WHERE member_id=$mid AND gym_id=$gym_id"));
+    if ($owns) {
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         $exists = mysqli_fetch_assoc(mysqli_query($con, "SELECT attendance_id FROM attendance WHERE member_id=$mid AND check_in_date=CURDATE()"));
         if ($exists) {
             flash_set('error', 'Already checked in today.');
         } else {
             mysqli_query($con, "INSERT INTO attendance (member_id, gym_id, check_in_date, check_in_time) VALUES ($mid, $gym_id, CURDATE(), CURTIME())");
+<<<<<<< HEAD
             flash_set('success', $owns['full_name'] . ' checked in.');
+=======
+            flash_set('success', 'Checked in.');
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         }
     }
     header("Location: index.php" . (isset($_GET['q']) ? '?q=' . urlencode($_GET['q']) : ''));

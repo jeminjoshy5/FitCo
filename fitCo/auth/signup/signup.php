@@ -2,6 +2,7 @@
 session_start();
 include("../../assets/db.php");
 
+<<<<<<< HEAD
 require_once __DIR__ . '/../../assets/locations.php';
 $PLACES = array_filter(fitco_locations($con));   // managed by the admin (Admin -> Locations); districts with no places are hidden
 $old = [];          // re-fill the form after a validation error
@@ -85,10 +86,95 @@ if(isset($_POST['submit']))
     }
 
     if (!$formError) {
+=======
+if(isset($_POST['submit']))
+{
+    $gym_name         = $_POST['gym_name'];
+    $owner_name       = $_POST['owner_name'];
+    $gym_address      = $_POST['gym_address'];
+    $email            = $_POST['email'];
+    $mobile           = $_POST['mobile'];
+    $alt_mobile       = $_POST['alt_mobile'];
+    $password         = $_POST['password'] ?? '';
+    $confirm_password = $_POST['confirm_password'] ?? '';
+$gym_license = '';
+$licenseError = '';
+if (isset($_FILES['gym_license']) && $_FILES['gym_license']['error'] === UPLOAD_ERR_OK) {
+    $allowedExt = ['pdf', 'jpg', 'jpeg', 'png'];
+    $ext = strtolower(pathinfo($_FILES['gym_license']['name'], PATHINFO_EXTENSION));
+    if (!in_array($ext, $allowedExt, true)) {
+        $licenseError = "License must be a PDF, JPG, or PNG file.";
+    } else {
+        $uploadDir = __DIR__ . '/../../assets/uploads/';
+        if (!is_dir($uploadDir)) { mkdir($uploadDir, 0755, true); }
+        $storedName = 'license_' . bin2hex(random_bytes(8)) . '.' . $ext;
+        if (move_uploaded_file($_FILES['gym_license']['tmp_name'], $uploadDir . $storedName)) {
+            $gym_license = $storedName;
+        } else {
+            $licenseError = "Could not save the uploaded license. Please try again.";
+        }
+    }
+} else {
+    $licenseError = "Please upload your gym license.";
+}
+    if($licenseError)
+    {
+      ?>
+      <script src="/mini-projectTEMP/fitCo/assets/toast.js"></script>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          Toast.show(<?php echo json_encode($licenseError); ?>, "error");
+        });
+      </script>
+      <?php
+    }
+    elseif(strlen($password) < 6)
+    {
+      ?>
+      <script src="/mini-projectTEMP/fitCo/assets/toast.js"></script>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          Toast.show("Password must be at least 8 characters long.", "error");
+        });
+      </script>
+      <?php
+    }
+    elseif($password !== $confirm_password)
+    {
+      ?>
+      <script src="/mini-projectTEMP/fitCo/assets/toast.js"></script>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          Toast.show("Passwords do not match.", "error");
+        });
+      </script>
+      <?php
+    }
+    else
+    {
+    // Check if email already exists
+    $query = "SELECT * FROM gym WHERE gym_email='$email'";
+    $result = mysqli_query($con, $query);
+
+    if(mysqli_num_rows($result) > 0)
+    {
+      ?>
+      <script src="/mini-projectTEMP/fitCo/assets/toast.js"></script>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          Toast.show("Email already exists.", "error");
+        });
+      </script>
+      <?php
+    }
+    else
+    {
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         $_SESSION['signup'] = [
             'gym_name'    => $gym_name,
             'owner_name'  => $owner_name,
             'gym_address' => $gym_address,
+<<<<<<< HEAD
             'district'    => $district,
             'place'       => $place,
             'email'       => $email,
@@ -115,6 +201,22 @@ if ($formError) {
     <?php
 }
 $o = function ($k) use ($old) { return htmlspecialchars($old[$k] ?? '', ENT_QUOTES); };
+=======
+            'email'       => $email,
+            'mobile'      => $mobile,
+            'alt_mobile'  => $alt_mobile,
+            'gym_license' =>$gym_license,
+            'password'    => $password
+        ];
+          // Clear any leftover OTP state from a previous/abandoned signup attempt
+    unset($_SESSION['otp'], $_SESSION['otp_time'], $_SESSION['otp_attempts']);
+$_SESSION['otp_type'] = "signup";
+header("Location: ../verify-otp/verify-otp.php");
+        exit();
+    }
+    }
+}
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 ?>
 
 <!DOCTYPE html>
@@ -126,8 +228,12 @@ $o = function ($k) use ($old) { return htmlspecialchars($old[$k] ?? '', ENT_QUOT
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 <link rel="stylesheet" href="signup.css?v=<?php echo @filemtime(__DIR__ . '/signup.css'); ?>">
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/assets/auth-polish.css?v=<?php echo @filemtime(__DIR__ . '/../../assets/auth-polish.css'); ?>">
+=======
+<link rel="stylesheet" href="signup.css">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 </head>
 <body>
 
@@ -163,27 +269,40 @@ $o = function ($k) use ($old) { return htmlspecialchars($old[$k] ?? '', ENT_QUOT
             <td><label for="gym_name">Gym Name</label></td>
           </tr>
           <tr>
+<<<<<<< HEAD
             <td><input type="text" id="gym_name" name="gym_name" placeholder="Enter Gym Name" value="<?php echo $o('gym_name'); ?>" minlength="2" maxlength="150" required></td>
+=======
+            <td><input type="text" id="gym_name" name="gym_name" placeholder="Enter Gym Name" required></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
 
           <tr>
             <td><label for="owner_name">Owner Name</label></td>
           </tr>
           <tr>
+<<<<<<< HEAD
             <td><input type="text" id="owner_name" name="owner_name" placeholder="Enter Owner Name" value="<?php echo $o('owner_name'); ?>" <?php echo v_name_attrs(); ?> required></td>
+=======
+            <td><input type="text" id="owner_name" name="owner_name" placeholder="Enter Owner Name" required></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
 
           <tr>
             <td><label for="email">Email ID</label></td>
           </tr>
           <tr>
+<<<<<<< HEAD
             <td><input type="email" id="email" name="email" placeholder="Enter Your Email" value="<?php echo $o('email'); ?>" maxlength="150" required></td>
+=======
+            <td><input type="email" id="email" name="email" placeholder="Enter Your Email" required></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
 
           <tr>
             <td><label for="gym_address">Gym Address</label></td>
           </tr>
           <tr>
+<<<<<<< HEAD
             <td><textarea id="gym_address" name="gym_address" rows="2" cols="30" placeholder="Enter Gym Address" minlength="5" maxlength="300" required><?php echo $o('gym_address'); ?></textarea></td>
           </tr>
 
@@ -210,20 +329,31 @@ $o = function ($k) use ($old) { return htmlspecialchars($old[$k] ?? '', ENT_QUOT
                 </div>
               </div>
             </td>
+=======
+            <td><textarea id="gym_address" name="gym_address" rows="2" cols="30" placeholder="Enter Gym Address" required></textarea></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
 
           <tr>
             <td><label for="mobile">Mobile Number</label></td>
           </tr>
           <tr>
+<<<<<<< HEAD
             <td><input id="mobile" name="mobile" placeholder="Enter Mobile Number" value="<?php echo $o('mobile'); ?>" <?php echo v_mobile_attrs(); ?> required></td>
+=======
+            <td><input type="tel" id="mobile" name="mobile" placeholder="Enter Mobile Number" maxlength="15" required></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
 
           <tr>
             <td><label for="alt_mobile">Alternate Mobile Number</label></td>
           </tr>
           <tr>
+<<<<<<< HEAD
             <td><input id="alt_mobile" name="alt_mobile" placeholder="Enter Alternate Mobile Number" value="<?php echo $o('alt_mobile'); ?>" <?php echo v_mobile_attrs(); ?>></td>
+=======
+            <td><input type="tel" id="alt_mobile" name="alt_mobile" placeholder="Enter Alternate Mobile Number" maxlength="15"></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
 
           <tr>
@@ -232,7 +362,11 @@ $o = function ($k) use ($old) { return htmlspecialchars($old[$k] ?? '', ENT_QUOT
           <tr>
             <td>
               <div class="pass-field">
+<<<<<<< HEAD
                 <input type="password" id="password" name="password" placeholder="Create a Password" minlength="6" maxlength="64" required>
+=======
+                <input type="password" id="password" name="password" placeholder="Create a Password" minlength="6" required>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
               </div>
             </td>
           </tr>
@@ -300,6 +434,7 @@ $o = function ($k) use ($old) { return htmlspecialchars($old[$k] ?? '', ENT_QUOT
     })();
   </script>
 
+<<<<<<< HEAD
 
   <script>
     // District -> Place dropdown
@@ -323,6 +458,8 @@ $o = function ($k) use ($old) { return htmlspecialchars($old[$k] ?? '', ENT_QUOT
       });
     })();
   </script>
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
   <script>
     // Show/hide password toggles
     (function(){

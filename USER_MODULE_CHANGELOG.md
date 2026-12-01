@@ -340,6 +340,7 @@ a plan, verifying a simulated Razorpay signature end-to-end, uploading a
 profile photo, changing a password, and confirming a deactivated account
 gets locked out. All test data was deleted afterward — the database
 migrations are the only lasting change to the schema.
+<<<<<<< HEAD
 
 ---
 
@@ -404,3 +405,5 @@ back, so users saw no history after saving.
 - Motion follows a strong ease-out (`cubic-bezier(0.23,1,0.32,1)`), specific properties only, under 300ms; press feedback (`scale(0.97)`) on buttons, nav links and chips; hover effects only on devices that hover; everything respects `prefers-reduced-motion`.
 - Public homepage: grey bands run edge to edge, more even section spacing, CTA no longer touches the band above it.
 - Fixed a hidden table label that widened the BMI page on phones; every page checked at 390 / 768 / 1024 / 1280 / 1440 px with no horizontal overflow.
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29

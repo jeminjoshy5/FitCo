@@ -5,15 +5,22 @@ include("../../assets/db.php");
 $error = "";
 
 if (isset($_POST['submit'])) {
+<<<<<<< HEAD
     $full_name        = trim($_POST['full_name'] ?? '');
     $email            = trim($_POST['email'] ?? '');
     $mobile           = trim($_POST['mobile'] ?? '');
+=======
+    $full_name        = trim($_POST['full_name']);
+    $email            = trim($_POST['email']);
+    $mobile           = trim($_POST['mobile']);
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     $address          = trim($_POST['address'] ?? '');
     $ec_name          = trim($_POST['emergency_contact_name'] ?? '');
     $ec_phone         = trim($_POST['emergency_contact_phone'] ?? '');
     $password         = $_POST['password'] ?? '';
     $confirm_password = $_POST['confirm_password'] ?? '';
 
+<<<<<<< HEAD
     $mobile_n   = v_mobile($mobile);
     $ec_phone_n = $ec_phone === '' ? '' : v_mobile($ec_phone);
 
@@ -35,6 +42,10 @@ if (isset($_POST['submit'])) {
         $error = "Emergency contact phone must be different from your own mobile number.";
     } elseif (strlen($password) < 6 || strlen($password) > 64) {
         $error = "Password must be 6-64 characters long.";
+=======
+    if (strlen($password) < 6) {
+        $error = "Password must be at least 6 characters long.";
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     } elseif ($password !== $confirm_password) {
         $error = "Passwords do not match.";
     } else {
@@ -50,10 +61,17 @@ if (isset($_POST['submit'])) {
             $_SESSION['signup'] = [
                 'full_name'               => $full_name,
                 'email'                   => $email,
+<<<<<<< HEAD
                 'mobile'                  => $mobile_n,
                 'address'                 => $address,
                 'emergency_contact_name'  => $ec_name,
                 'emergency_contact_phone' => $ec_phone_n,
+=======
+                'mobile'                  => $mobile,
+                'address'                 => $address,
+                'emergency_contact_name'  => $ec_name,
+                'emergency_contact_phone' => $ec_phone,
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
                 'password'                => $password,
             ];
             // Clear any leftover OTP state from a previous/abandoned attempt
@@ -74,8 +92,12 @@ if (isset($_POST['submit'])) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 <link rel="stylesheet" href="signup.css?v=<?php echo @filemtime(__DIR__ . '/signup.css'); ?>">
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/assets/auth-polish.css?v=<?php echo @filemtime(__DIR__ . '/../../assets/auth-polish.css'); ?>">
+=======
+<link rel="stylesheet" href="signup.css">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 </head>
 <body>
 
@@ -101,7 +123,11 @@ if (isset($_POST['submit'])) {
     </section>
 
     <section class="panel">
+<<<<<<< HEAD
       <form class="signup-form" action="" method="post" id="signupForm">
+=======
+      <form class="signup-form" action="" method="post" id="signupForm" novalidate>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         <h2>Create your account</h2>
         <p class="sub">Join FITCO to start tracking your progress.</p>
 
@@ -115,42 +141,66 @@ if (isset($_POST['submit'])) {
             <td><label for="full_name">Full Name</label></td>
           </tr>
           <tr>
+<<<<<<< HEAD
             <td><input type="text" id="full_name" name="full_name" placeholder="Enter Your Name" value="<?php echo htmlspecialchars($_POST['full_name'] ?? '', ENT_QUOTES); ?>" <?php echo v_name_attrs(); ?> required></td>
+=======
+            <td><input type="text" id="full_name" name="full_name" placeholder="Enter Your Name" required></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
 
           <tr>
             <td><label for="email">Email ID</label></td>
           </tr>
           <tr>
+<<<<<<< HEAD
             <td><input type="email" id="email" name="email" placeholder="you@example.com" value="<?php echo htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES); ?>" maxlength="150" required></td>
+=======
+            <td><input type="email" id="email" name="email" placeholder="you@example.com" required></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
 
           <tr>
             <td><label for="mobile">Mobile Number</label></td>
           </tr>
           <tr>
+<<<<<<< HEAD
             <td><input id="mobile" name="mobile" placeholder="Enter Mobile Number" value="<?php echo htmlspecialchars($_POST['mobile'] ?? '', ENT_QUOTES); ?>" <?php echo v_mobile_attrs(); ?> required></td>
+=======
+            <td><input type="tel" id="mobile" name="mobile" placeholder="Enter Mobile Number" maxlength="15" required></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
 
           <tr>
             <td><label for="address">Address <span class="field-optional">(optional)</span></label></td>
           </tr>
           <tr>
+<<<<<<< HEAD
             <td><input type="text" id="address" name="address" placeholder="Street, city, state" value="<?php echo htmlspecialchars($_POST['address'] ?? '', ENT_QUOTES); ?>" maxlength="300"></td>
+=======
+            <td><input type="text" id="address" name="address" placeholder="Street, city, state"></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
 
           <tr>
             <td><label for="emergency_contact_name">Emergency contact name <span class="field-optional">(optional)</span></label></td>
           </tr>
           <tr>
+<<<<<<< HEAD
             <td><input type="text" id="emergency_contact_name" name="emergency_contact_name" placeholder="Full name" value="<?php echo htmlspecialchars($_POST['emergency_contact_name'] ?? '', ENT_QUOTES); ?>" <?php echo v_name_attrs(); ?>></td>
+=======
+            <td><input type="text" id="emergency_contact_name" name="emergency_contact_name" placeholder="Full name"></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
 
           <tr>
             <td><label for="emergency_contact_phone">Emergency contact phone <span class="field-optional">(optional)</span></label></td>
           </tr>
           <tr>
+<<<<<<< HEAD
             <td><input id="emergency_contact_phone" name="emergency_contact_phone" placeholder="Phone number" value="<?php echo htmlspecialchars($_POST['emergency_contact_phone'] ?? '', ENT_QUOTES); ?>" <?php echo v_mobile_attrs(); ?>></td>
+=======
+            <td><input type="tel" id="emergency_contact_phone" name="emergency_contact_phone" placeholder="Phone number" maxlength="15"></td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
 
           <tr>
@@ -159,7 +209,11 @@ if (isset($_POST['submit'])) {
           <tr>
             <td>
               <div class="pass-field">
+<<<<<<< HEAD
                 <input type="password" id="password" name="password" placeholder="Create a Password" minlength="6" maxlength="64" required>
+=======
+                <input type="password" id="password" name="password" placeholder="Create a Password" minlength="6" required>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
               </div>
             </td>
           </tr>

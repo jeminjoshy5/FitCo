@@ -89,6 +89,7 @@ function flash_get() {
     }
     return null;
 }
+<<<<<<< HEAD
 
 // ---------------------------------------------------------------
 // Shared validation for the member register/edit forms.
@@ -119,3 +120,5 @@ function validate_member_input(array &$d, $con, $gym_id, $excludeMemberId = 0) {
     }
     return $errors;
 }
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29

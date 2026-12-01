@@ -62,7 +62,11 @@ require __DIR__ . "/../includes/layout-top.php";
           <td><?php echo fmt_money($p['price']); ?></td>
           <td><?php echo (int) $p['times_assigned']; ?></td>
           <td><span class="badge <?php echo $p['status'] === 'active' ? 'badge--success' : ''; ?>"><?php echo h(ucfirst($p['status'])); ?></span></td>
+<<<<<<< HEAD
           <td class="actions-cell"><div class="row-actions">
+=======
+          <td class="row-actions">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
             <a href="edit.php?id=<?php echo (int) $p['plan_id']; ?>">Edit</a>
             <form method="post" style="display:inline">
               <input type="hidden" name="toggle_id" value="<?php echo (int) $p['plan_id']; ?>">
@@ -76,7 +80,11 @@ require __DIR__ . "/../includes/layout-top.php";
                 <button type="submit" style="padding:2px 0;border:none;background:none;text-decoration:underline;color:var(--error);cursor:pointer;font-size:12.5px;">Delete</button>
               </form>
             <?php endif; ?>
+<<<<<<< HEAD
           </div></td>
+=======
+          </td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         </tr>
       <?php endforeach; ?>
     </tbody>

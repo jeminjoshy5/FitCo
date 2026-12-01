@@ -79,10 +79,17 @@ require __DIR__ . "/../includes/layout-top.php";
           <td><?php echo $m['current_end_date'] ? fmt_date($m['current_end_date']) : '—'; ?></td>
           <td><span class="badge <?php echo $m['status'] === 'active' ? 'badge--success' : ''; ?>"><?php echo h(ucfirst($m['status'])); ?></span></td>
           <td><?php echo fmt_date($m['joined_date']); ?></td>
+<<<<<<< HEAD
           <td class="actions-cell"><div class="row-actions">
             <a href="view.php?id=<?php echo (int) $m['member_id']; ?>">View</a>
             <a href="edit.php?id=<?php echo (int) $m['member_id']; ?>">Edit</a>
           </div></td>
+=======
+          <td class="row-actions">
+            <a href="view.php?id=<?php echo (int) $m['member_id']; ?>">View</a>
+            <a href="edit.php?id=<?php echo (int) $m['member_id']; ?>">Edit</a>
+          </td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         </tr>
       <?php endwhile; ?>
     </tbody>

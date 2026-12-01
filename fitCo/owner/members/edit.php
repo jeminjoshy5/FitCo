@@ -38,9 +38,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_details'])) {
     $address    = trim($_POST['address'] ?? '');
     $trainer_id = $_POST['trainer_id'] ?? '';
 
+<<<<<<< HEAD
     $in = compact('full_name', 'email', 'phone', 'gender', 'dob', 'address', 'trainer_id');
     $errors = validate_member_input($in, $con, $gym_id, $id);
     $phone = $in['phone'];
+=======
+    if ($full_name === '') $errors[] = "Full name is required.";
+    if ($phone === '') $errors[] = "Phone number is required.";
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Enter a valid email address.";
+    if (!in_array($gender, ['male', 'female', 'other', ''], true)) $gender = '';
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 
     if (empty($errors)) {
         $fn = esc($con, $full_name);
@@ -87,18 +94,31 @@ require __DIR__ . "/../includes/layout-top.php";
   <div class="field-row">
     <div class="field">
       <label for="full_name">Full name *</label>
+<<<<<<< HEAD
       <input class="input" type="text" id="full_name" name="full_name" value="<?php echo h($member['full_name']); ?>" <?php echo v_name_attrs(); ?> required>
     </div>
     <div class="field">
       <label for="phone">Phone *</label>
       <input class="input" <?php echo v_mobile_attrs(); ?> id="phone" name="phone" value="<?php echo h($member['phone']); ?>" required>
+=======
+      <input class="input" type="text" id="full_name" name="full_name" value="<?php echo h($member['full_name']); ?>" required>
+    </div>
+    <div class="field">
+      <label for="phone">Phone *</label>
+      <input class="input" type="text" id="phone" name="phone" value="<?php echo h($member['phone']); ?>" required>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     </div>
   </div>
 
   <div class="field-row">
     <div class="field">
+<<<<<<< HEAD
       <label for="email">Email *</label>
       <input class="input" type="email" id="email" name="email" maxlength="150" value="<?php echo h($member['email']); ?>" required>
+=======
+      <label for="email">Email</label>
+      <input class="input" type="email" id="email" name="email" value="<?php echo h($member['email']); ?>">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     </div>
     <div class="field">
       <label for="gender">Gender</label>
@@ -114,7 +134,11 @@ require __DIR__ . "/../includes/layout-top.php";
   <div class="field-row">
     <div class="field">
       <label for="dob">Date of birth</label>
+<<<<<<< HEAD
       <input class="input" type="date" id="dob" name="dob" value="<?php echo h($member['dob']); ?>" <?php echo v_dob_attrs(10, 100); ?>>
+=======
+      <input class="input" type="date" id="dob" name="dob" value="<?php echo h($member['dob']); ?>">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     </div>
     <div class="field">
       <label for="trainer_id">Assigned trainer</label>
@@ -129,7 +153,11 @@ require __DIR__ . "/../includes/layout-top.php";
 
   <div class="field">
     <label for="address">Address</label>
+<<<<<<< HEAD
     <textarea class="input" id="address" name="address" maxlength="300"><?php echo h($member['address']); ?></textarea>
+=======
+    <textarea class="input" id="address" name="address"><?php echo h($member['address']); ?></textarea>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
   </div>
 
   <div class="form-actions">

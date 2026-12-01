@@ -3,10 +3,16 @@ session_start();
 include("../../assets/db.php");
 if(isset($_POST['sub']))
   {
+<<<<<<< HEAD
     $email=trim($_POST['email']);
     $password=$_POST['pass'];
     $email_esc = mysqli_real_escape_string($con, $email);
     $query = "SELECT * FROM gym WHERE gym_email='$email_esc'";
+=======
+    $email=$_POST['email'];
+    $password=$_POST['pass'];
+    $query = "SELECT * FROM gym WHERE gym_email='$email'";
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     $result = mysqli_query($con, $query);
     if (mysqli_num_rows($result) > 0) {
     $user = mysqli_fetch_assoc($result);
@@ -89,8 +95,12 @@ if(isset($_POST['sub']))
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 <link rel="stylesheet" href="login.css?v=<?php echo @filemtime(__DIR__ . '/login.css'); ?>">
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/assets/auth-polish.css?v=<?php echo @filemtime(__DIR__ . '/../../assets/auth-polish.css'); ?>">
+=======
+<link rel="stylesheet" href="login.css">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 </head>
 <body>
 

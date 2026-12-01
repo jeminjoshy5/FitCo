@@ -28,7 +28,11 @@ A multi-tenant gym management platform: gym owners run their gym from one dashbo
 - Sign up, with email verification via a 6-digit OTP (emailed through PHPMailer) before the account is actually created
 - Log in / log out
 - Forgot password → OTP → reset password
+<<<<<<< HEAD
 - Edit profile (name, mobile, address, emergency contact)
+=======
+- Edit profile (name, address, emergency contact, profile photo)
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 - Change password (from the profile page)
 - Deactivate account
 
@@ -36,13 +40,21 @@ A multi-tenant gym management platform: gym owners run their gym from one dashbo
 - Link your account to a membership record your gym owner already created, by matching gym + email (`fitCo/user/link-membership/link.php`)
 
 **Fitness tracking**
+<<<<<<< HEAD
 - **BMI tracker** — log height/weight, see BMI category; returning members see the meter on the left and their history (stats, trend chart, table) on the right
+=======
+- **BMI tracker** — log height/weight, see BMI category, history over time
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 - **Workout split builder** — plan a weekly split by muscle group, saved to your account
 - **Attendance history** — view your own check-in history
 
 **Membership & payments**
 - View current membership status, plan, and days remaining
+<<<<<<< HEAD
 - **Membership history** — shown as a timeline beside the current plan on the Membership page; every past period is kept after renewal
+=======
+- **Membership history** — every past period, kept even after renewal
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 - **Renew / subscribe** to a plan — payment goes through a local **payment simulator** (see [Payments](#payments) below), styled as a real credit-card checkout with full client + logical validation
 - **Payment receipts**
 
@@ -54,7 +66,11 @@ A multi-tenant gym management platform: gym owners run their gym from one dashbo
 ## Gym owner module (`fitCo/owner/`, `fitCo/auth/`)
 
 **Account**
+<<<<<<< HEAD
 - Sign up (gym details, **district → place** picker — lists come from Admin → Locations, license upload) → email OTP verification → account created with `pending` approval status and a **"registration received" email** sent to the gym's email (a second email follows when an admin approves it)
+=======
+- Sign up (with gym license upload) → email OTP verification → account created with `pending` approval status
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 - Log in / log out — blocked with a clear message if the gym is `pending`, `rejected`, or `suspended` (see [Admin module](#admin-module))
 - Forgot password → OTP → reset password
 
@@ -65,7 +81,11 @@ A multi-tenant gym management platform: gym owners run their gym from one dashbo
 - Daily and monthly revenue
 
 **Members**
+<<<<<<< HEAD
 - Register, view, edit, list/search/filter members — registering a member **emails them a welcome message** with their member ID, gym details and how to link the member app
+=======
+- Register, view, edit, list/search/filter members
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 - Assign a trainer
 
 **Plans & memberships**
@@ -87,7 +107,10 @@ Platform-level oversight, separate from gym owners and members. Admin accounts a
 - **Dashboard** — total gyms (by approval status), total users, active memberships platform-wide, total and monthly revenue, and a queue of gyms awaiting review
 - **Gyms** — search/filter by status; review a gym's full details (owner, contact, address, license document); **approve**, **reject**, **suspend**, or **reinstate**
 - **Users** — search/filter; **suspend** or **reactivate** any user account
+<<<<<<< HEAD
 - **Locations** — manage the **districts and places** offered on the gym registration form: add a district, add places to it, remove ones no gym uses (places/districts in use show a gym count and are protected). Stored in `districts` / `places` tables; starts with all 14 Kerala districts.
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 
 **Default login:** `admin@fitco.com` / `admin123` — **change this after your first login** (there's no admin profile page yet; update it directly: `UPDATE admins SET password='...' WHERE email='admin@fitco.com';`).
 
@@ -99,6 +122,7 @@ Platform-level oversight, separate from gym owners and members. Admin accounts a
 
 ---
 
+<<<<<<< HEAD
 ## Input validation
 
 Every form is validated twice — in the browser (HTML `pattern` / `min` / `max` / `maxlength`) and again on the server, so bad data can't get in even if the browser checks are bypassed. Shared rules live in `fitCo/assets/validation.php` (loaded by `db.php`):
@@ -120,6 +144,8 @@ Business rules are checked too: a member with an active plan can't be assigned a
 
 ---
 
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 ## Payments
 
 Payments run entirely on a **local simulator**, not the real Razorpay API — no account, API keys, or internet connection required (see `fitCo/assets/razorpay.php` and `fitCo/assets/razorpay_config.php`). This is intentional: it's a college project, and the simulator preserves the *real* part of a payment integration (server-side order creation, server-signed payments, and genuine HMAC signature verification that rejects tampering) without needing a live gateway.
@@ -158,12 +184,18 @@ This is a script, not a web page — nothing in the app links to it, and it has 
 1. Create a database named `mp_db` (MySQL/MariaDB).
 2. Load the schema — two ways to do this:
    - **Recommended:** run `fitCo/assets/full_schema.sql` once — it's every table and column the project needs, combined into a single file.
+<<<<<<< HEAD
    - **Or**, run the individual files in `fitCo/assets/` in this order (useful if you're upgrading an existing install one step at a time): `gym_table_schema.sql` → `user_module_schema.sql` → `gym_module_schema.sql` → `user_module_phase1_schema.sql` → `admin_module_schema.sql` → `gym_location_schema.sql`.
    - Both paths produce the same schema.
+=======
+   - **Or**, run the individual files in `fitCo/assets/` in this order (useful if you're upgrading an existing install one step at a time): `gym_table_schema.sql` → `user_module_schema.sql` → `gym_module_schema.sql` → `user_module_phase1_schema.sql` → `user_module_phase3_schema.sql` → `admin_module_schema.sql`.
+   - Both paths produce an identical schema — `full_schema.sql` is just the same 6 files concatenated in order, verified to match statement-for-statement.
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 3. Confirm `fitCo/assets/db.php` matches your MySQL credentials (defaults to `root` / no password / `localhost`, standard for XAMPP).
 4. Serve the project so it's reachable at `/mini-projectTEMP/` (e.g. drop the whole folder into `C:\xampp\htdocs\`).
 5. Visit `http://localhost/mini-projectTEMP/` — that's the public homepage.
 6. (Optional) Schedule `fitCo/cron/send-membership-notices.php` as described above.
+<<<<<<< HEAD
 7. (Optional, for demos) Import `fitCo/assets/demo_data.sql` into `mp_db` for realistic sample data in every module — see `DEMO_GUIDE.md` for logins and a walkthrough.
 
 **Email-dependent features** (OTP verification, forgot password, membership notices) need a working SMTP account — the project ships with one already configured in `verify-otp.php` (both modules) and the cron script. If you rotate to your own, update the `PHPMailer` block in each of those files.
@@ -181,3 +213,7 @@ A few decisions here were made explicitly for this being a college project, not 
 - There's no CSRF protection on state-changing forms.
 
 None of this blocks the project from working or being demoed — it's just worth knowing what's a deliberate demo shortcut versus what you'd want to change before this became a real, publicly-reachable product.
+=======
+
+**Email-dependent features** (OTP verification, forgot password, membership notices) need a working SMTP account — the project ships with one already configured in `verify-otp.php` (both modules) and the cron script. If you rotate to your own, update the `PHPMailer` block in each of those files.
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29

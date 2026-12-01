@@ -4,6 +4,13 @@ require __DIR__ . "/../includes/bootstrap.php";
 $pageTitle = 'Profile';
 $activeNav = 'profile';
 
+<<<<<<< HEAD
+=======
+$avatarUrl = $user['profile_photo']
+    ? '/mini-projectTEMP/fitCo/assets/uploads/avatars/' . rawurlencode($user['profile_photo'])
+    : null;
+
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 require __DIR__ . "/../includes/layout-top.php";
 ?>
 
@@ -22,6 +29,14 @@ require __DIR__ . "/../includes/layout-top.php";
       <h2>Personal information</h2>
     </div>
     <div class="profile-head">
+<<<<<<< HEAD
+=======
+      <?php if ($avatarUrl): ?>
+        <img class="avatar avatar--lg" src="<?php echo h($avatarUrl); ?>" alt="Profile photo">
+      <?php else: ?>
+        <span class="avatar avatar--lg avatar--placeholder"><?php echo h(strtoupper(substr($full_name, 0, 1))); ?></span>
+      <?php endif; ?>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
       <div>
         <div class="list-name" style="font-size:16px;"><?php echo h($full_name); ?></div>
         <div class="list-sub"><?php echo h($user['email']); ?></div>

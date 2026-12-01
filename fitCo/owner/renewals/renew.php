@@ -53,6 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['renew'])) {
 
     if (!$plan) {
         $errors[] = "Select a valid membership plan.";
+<<<<<<< HEAD
     } elseif (!v_date($start_date)) {
         $errors[] = "Enter a valid start date.";
     } elseif (!v_date_within($start_date, -30, 90)) {
@@ -63,6 +64,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['renew'])) {
         $errors[] = "Select a valid payment method.";
     } elseif (!in_array($payment_status, ['paid', 'pending'], true)) {
         $errors[] = "Select a valid payment status.";
+=======
+    } elseif (!strtotime($start_date)) {
+        $errors[] = "Enter a valid start date.";
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     } else {
         $start = date('Y-m-d', strtotime($start_date));
         $end   = date('Y-m-d', strtotime("+{$plan['duration_days']} days", strtotime($start)));
@@ -123,7 +128,11 @@ require __DIR__ . "/../includes/layout-top.php";
 
   <div class="field">
     <label for="start_date">New period starts</label>
+<<<<<<< HEAD
     <input class="input" type="date" id="start_date" name="start_date" value="<?php echo h($_POST['start_date'] ?? $suggestedStart); ?>" min="<?php echo max(v_day(-30), date('Y-m-d', strtotime($old['start_date'] . ' +1 day'))); ?>" max="<?php echo v_day(90); ?>" required>
+=======
+    <input class="input" type="date" id="start_date" name="start_date" value="<?php echo h($suggestedStart); ?>">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     <span class="section-sub">Defaults to the day after the old period ends (or today, if already expired).</span>
   </div>
 

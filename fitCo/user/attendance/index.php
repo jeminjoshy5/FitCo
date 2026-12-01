@@ -12,6 +12,7 @@ if (!$member) {
 // Date-range filter (defaults to this calendar month).
 $from = $_GET['from'] ?? date('Y-m-01');
 $to   = $_GET['to']   ?? date('Y-m-d');
+<<<<<<< HEAD
 $rangeError = '';
 if (!v_date($from) || !v_date($to)) {
     $rangeError = 'Please choose valid dates.';
@@ -23,6 +24,10 @@ if (!v_date($from) || !v_date($to)) {
     $rangeError = 'Please choose a date after 2000.';
 }
 if ($rangeError) { $from = date('Y-m-01'); $to = date('Y-m-d'); }
+=======
+if (!strtotime($from)) $from = date('Y-m-01');
+if (!strtotime($to))   $to   = date('Y-m-d');
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 $fromEsc = esc($con, $from);
 $toEsc   = esc($con, $to);
 
@@ -78,6 +83,7 @@ require __DIR__ . "/../includes/layout-top.php";
 
 <div class="panel-card reveal" style="animation-delay:0.16s; margin-bottom:20px;">
   <div class="panel-head"><h2>Filter history</h2></div>
+<<<<<<< HEAD
   <?php if ($rangeError): ?><div class="flash flash--error reveal"><?php echo h($rangeError); ?> Showing this month instead.</div><?php endif; ?>
 <form class="filter-row" method="get">
     <div class="field">
@@ -91,6 +97,19 @@ require __DIR__ . "/../includes/layout-top.php";
     <div class="field field--action">
       <button class="btn btn--primary" type="submit">Apply</button>
       <?php if (isset($_GET['from']) || isset($_GET['to'])): ?><a class="btn" href="index.php">This month</a><?php endif; ?>
+=======
+  <form class="field-row" method="get" style="align-items:flex-end;">
+    <div class="field">
+      <label for="from">From</label>
+      <input class="input" type="date" id="from" name="from" value="<?php echo h($from); ?>">
+    </div>
+    <div class="field">
+      <label for="to">To</label>
+      <input class="input" type="date" id="to" name="to" value="<?php echo h($to); ?>">
+    </div>
+    <div class="field">
+      <button class="btn btn--primary" type="submit">Apply</button>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     </div>
   </form>
 </div>

@@ -105,6 +105,7 @@ if (isset($_POST['submit']) && !isset($_POST['resend'])) {
     $alt_mobile  = mysqli_real_escape_string($con, $data['alt_mobile']);
     $gym_license= mysqli_real_escape_string($con, $data['gym_license']);
     $pass=mysqli_real_escape_string($con,$data['password']);
+<<<<<<< HEAD
     $district    = mysqli_real_escape_string($con, $data['district'] ?? '');
     $place       = mysqli_real_escape_string($con, $data['place'] ?? '');
     $insertSql = "INSERT INTO gym (gym_name, owner_name,gym_email, gym_address,gym_district,gym_place,gym_mno,gym_alt_mno,gym_license,gym_pass,status)
@@ -125,6 +126,12 @@ if (isset($_POST['submit']) && !isset($_POST['resend'])) {
                 'Status'   => 'Pending approval',
             ])
           . '<p>We review the license you uploaded and usually approve within 1-2 working days. You will be able to log in to your gym dashboard once the registration is approved.</p>');
+=======
+    $insertSql = "INSERT INTO gym (gym_name, owner_name,gym_email, gym_address,gym_mno,gym_alt_mno,gym_license,gym_pass)
+                  VALUES ('$gym_name', '$owner_name', '$email', '$gym_address', '$mobile', '$alt_mobile','$gym_license','$pass')";
+
+    if (mysqli_query($con, $insertSql)) {
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         // Clean up session data used only for signup/OTP
 unset(
     $_SESSION['signup'],
@@ -137,8 +144,13 @@ unset(
 <script src="/mini-projectTEMP/fitCo/assets/toast.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
+<<<<<<< HEAD
     Toast.show(<?php echo json_encode($regMail === true ? "Account created — a confirmation email has been sent. You can log in once an admin approves your gym." : "Account created. You can log in once an admin approves your gym."); ?>, "success");
     setTimeout(function () { window.location.href = '../login/login.php'; }, 2600);
+=======
+    Toast.show("Account created.", "success");
+    setTimeout(function () { window.location.href = '../login/login.php'; }, 1400);
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
   });
 </script>
 <?php
@@ -175,8 +187,12 @@ $secondsLeft = max(0, 300 - (time() - ($_SESSION['otp_time'] ?? time())));
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 <link rel="stylesheet" href="verify-otp.css?v=<?php echo @filemtime(__DIR__ . '/verify-otp.css'); ?>">
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/assets/auth-polish.css?v=<?php echo @filemtime(__DIR__ . '/../../assets/auth-polish.css'); ?>">
+=======
+<link rel="stylesheet" href="verify-otp.css">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 </head>
 <body>
 

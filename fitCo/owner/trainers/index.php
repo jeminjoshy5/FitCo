@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_trainer'])) {
     $phone = trim($_POST['phone'] ?? '');
     $spec = trim($_POST['specialization'] ?? '');
 
+<<<<<<< HEAD
     if (!v_name($full_name)) $errors[] = "Trainer name: " . V_NAME_TITLE . ".";
     if ($phone !== '') {
         $phone_n = v_mobile($phone);
@@ -23,6 +24,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_trainer'])) {
         $r = mysqli_query($con, "SELECT trainer_id FROM trainers WHERE gym_id=$gym_id AND email='" . esc($con, $email) . "'");
         if ($r && mysqli_num_rows($r) > 0) $errors[] = "A trainer with that email already exists.";
     }
+=======
+    if ($full_name === '') $errors[] = "Trainer name is required.";
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 
     if (empty($errors)) {
         $fn = esc($con, $full_name);
@@ -75,20 +79,36 @@ require __DIR__ . "/../includes/layout-top.php";
       <input type="hidden" name="add_trainer" value="1">
       <div class="field">
         <label for="full_name">Name *</label>
+<<<<<<< HEAD
         <input class="input" type="text" id="full_name" name="full_name" value="<?php echo h($_POST['full_name'] ?? ''); ?>" <?php echo v_name_attrs(); ?> required>
       </div>
       <div class="field">
         <label for="specialization">Specialization</label>
         <input class="input" type="text" id="specialization" name="specialization" maxlength="100" value="<?php echo h($_POST['specialization'] ?? ''); ?>" placeholder="e.g. Strength, Yoga, CrossFit">
+=======
+        <input class="input" type="text" id="full_name" name="full_name" required>
+      </div>
+      <div class="field">
+        <label for="specialization">Specialization</label>
+        <input class="input" type="text" id="specialization" name="specialization" placeholder="e.g. Strength, Yoga, CrossFit">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
       </div>
       <div class="field-row">
         <div class="field">
           <label for="phone">Phone</label>
+<<<<<<< HEAD
           <input class="input" <?php echo v_mobile_attrs(); ?> id="phone" name="phone" value="<?php echo h($_POST['phone'] ?? ''); ?>">
         </div>
         <div class="field">
           <label for="email">Email</label>
           <input class="input" type="email" id="email" name="email" maxlength="150" value="<?php echo h($_POST['email'] ?? ''); ?>">
+=======
+          <input class="input" type="text" id="phone" name="phone">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" type="email" id="email" name="email">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         </div>
       </div>
       <div class="form-actions">
@@ -111,14 +131,22 @@ require __DIR__ . "/../includes/layout-top.php";
             <td class="table-sub"><?php echo h($t['phone'] ?: $t['email'] ?: '—'); ?></td>
             <td><?php echo (int) $t['member_count']; ?></td>
             <td><span class="badge <?php echo $t['status'] === 'active' ? 'badge--success' : ''; ?>"><?php echo h(ucfirst($t['status'])); ?></span></td>
+<<<<<<< HEAD
             <td class="actions-cell"><div class="row-actions">
+=======
+            <td class="row-actions">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
               <form method="post">
                 <input type="hidden" name="toggle_id" value="<?php echo (int) $t['trainer_id']; ?>">
                 <button type="submit" style="border:none;background:none;text-decoration:underline;color:var(--muted);cursor:pointer;font-size:12.5px;">
                   <?php echo $t['status'] === 'active' ? 'Deactivate' : 'Activate'; ?>
                 </button>
               </form>
+<<<<<<< HEAD
             </div></td>
+=======
+            </td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
           </tr>
         <?php endforeach; ?>
       </tbody>

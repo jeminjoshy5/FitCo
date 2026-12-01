@@ -35,8 +35,12 @@ if (!empty($payment['notes']) && preg_match('/payment\s+(\S+)/i', $payment['note
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/user/includes/user.css?v=<?php echo @filemtime(__DIR__ . '/../../user/includes/user.css'); ?>">
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/assets/ui-polish.css?v=<?php echo @filemtime(__DIR__ . '/../../assets/ui-polish.css'); ?>">
+=======
+<link rel="stylesheet" href="/mini-projectTEMP/fitCo/user/includes/user.css">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 <style>
   body{ background:var(--bg); }
   .receipt{ max-width:520px; margin:48px auto; background:#fff; border:1px solid var(--rule); border-radius:16px; padding:36px; }

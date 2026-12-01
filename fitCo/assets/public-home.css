@@ -192,6 +192,7 @@ img,svg{ display:block; max-width:100%; }
   .steps{ grid-template-columns:1fr; }
   .cta-band{ flex-direction:column; text-align:center; }
 }
+<<<<<<< HEAD
 
 /* ---------- Spacing & layout polish ---------- */
 /* Muted bands run edge to edge; their content stays on the 1160px column */
@@ -220,3 +221,5 @@ img,svg{ display:block; max-width:100%; }
   .section{ padding-top:64px; padding-bottom:64px; }
   .cta-band{ margin:64px auto; }
 }
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29

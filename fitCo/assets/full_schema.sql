@@ -21,6 +21,10 @@
 --   2. user_module_schema.sql
 --   3. gym_module_schema.sql
 --   4. user_module_phase1_schema.sql
+<<<<<<< HEAD
+=======
+--   5. user_module_phase3_schema.sql
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 --   6. admin_module_schema.sql
 -- =================================================================
 
@@ -34,8 +38,11 @@ CREATE TABLE IF NOT EXISTS `gym` (
   `owner_name`   VARCHAR(100) NOT NULL,
   `gym_email`    VARCHAR(150) NOT NULL UNIQUE,
   `gym_address`  TEXT NOT NULL,
+<<<<<<< HEAD
   `gym_district` VARCHAR(50)  NULL,
   `gym_place`    VARCHAR(100) NULL,
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
   `gym_mno`      VARCHAR(15)  NOT NULL,
   `gym_alt_mno`  VARCHAR(15),
   `gym_license`  VARCHAR(255),
@@ -215,6 +222,30 @@ ALTER TABLE `members`
 
 
 -- ---------------------------------------------------------------
+<<<<<<< HEAD
+=======
+-- 5. USER MODULE — Phase 3 (trainer change requests)
+-- ---------------------------------------------------------------
+-- A user's request to be assigned a different trainer. Submitted here;
+-- the gym reviews it and makes the actual reassignment through the
+-- owner module's member edit screen. (No owner-side review UI yet —
+-- the request just sits here as 'pending' until the gym follows up.)
+CREATE TABLE IF NOT EXISTS `trainer_change_requests` (
+  `request_id`          INT AUTO_INCREMENT PRIMARY KEY,
+  `member_id`            INT NOT NULL,
+  `gym_id`                INT NOT NULL,
+  `current_trainer_id`    INT NULL,
+  `requested_trainer_id`  INT NULL,
+  `note`                  TEXT NULL,
+  `status`                ENUM('pending','reviewed') NOT NULL DEFAULT 'pending',
+  `created_at`            TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`member_id`) REFERENCES `members`(`member_id`) ON DELETE CASCADE,
+  FOREIGN KEY (`gym_id`) REFERENCES `gym`(`gym_id`) ON DELETE CASCADE
+);
+
+
+-- ---------------------------------------------------------------
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 -- 6. ADMIN MODULE + MEMBERSHIP NOTICES
 -- ---------------------------------------------------------------
 -- Platform-level admin accounts (separate from gym owners and users).
@@ -260,7 +291,11 @@ ALTER TABLE `memberships`
 -- End of schema. 15 tables total:
 -- gym, users, bmi_records, user_splits, split_exercises, trainers,
 -- members, membership_plans, memberships, payments, attendance,
+<<<<<<< HEAD
 -- workout_plans, admins
+=======
+-- workout_plans, trainer_change_requests, admins
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 -- (14 listed — `gym` and `users` are the two root tables everything
 -- else hangs off of.)
 -- =================================================================

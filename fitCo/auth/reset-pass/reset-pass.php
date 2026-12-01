@@ -14,8 +14,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['password'], $_POST['c
     $password = $_POST['password'];
     $confirm  = $_POST['confirm_password'];
 
+<<<<<<< HEAD
     if (strlen($password) < 6 || strlen($password) > 64) {
         $error = "Password must be 6-64 characters.";
+=======
+    if (strlen($password) < 6) {
+        $error = "Password must be at least 6 characters.";
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     } elseif ($password !== $confirm) {
         $error = "Passwords do not match.";
     } else {
@@ -52,8 +57,12 @@ $email_esc = mysqli_real_escape_string($con, $email);
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 <link rel="stylesheet" href="reset-pass.css?v=<?php echo @filemtime(__DIR__ . '/reset-pass.css'); ?>">
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/assets/auth-polish.css?v=<?php echo @filemtime(__DIR__ . '/../../assets/auth-polish.css'); ?>">
+=======
+<link rel="stylesheet" href="reset-pass.css">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 </head>
 <body>
 
@@ -88,7 +97,11 @@ $email_esc = mysqli_real_escape_string($con, $email);
             id="password"
             placeholder="••••••••"
             autocomplete="new-password"
+<<<<<<< HEAD
             minlength="6" maxlength="64"
+=======
+            minlength="6"
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
             required>
           <button type="button" class="pass-toggle" data-target="password" aria-label="Show password">
             <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -113,7 +126,11 @@ $email_esc = mysqli_real_escape_string($con, $email);
             id="confirm_password"
             placeholder="••••••••"
             autocomplete="new-password"
+<<<<<<< HEAD
             minlength="6" maxlength="64"
+=======
+            minlength="6"
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
             required>
           <button type="button" class="pass-toggle" data-target="confirm_password" aria-label="Show password">
             <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">

@@ -234,7 +234,21 @@ require __DIR__ . "/../includes/layout-top.php";
             <span class="list-sub"><?php echo $trainer ? h($trainer['specialization'] ?: 'Trainer') : 'Ask your gym to assign one'; ?></span>
           </div>
         </li>
+<<<<<<< HEAD
    
+=======
+        <?php if ($workoutPlan): ?>
+        <li class="list-row">
+          <div class="list-main">
+            <span class="list-name"><?php echo h($workoutPlan['title']); ?></span>
+            <span class="list-sub">assigned <?php echo fmt_date($workoutPlan['assigned_date']); ?><?php echo $workoutPlan['trainer_name'] ? ' by ' . h($workoutPlan['trainer_name']) : ''; ?></span>
+          </div>
+          <a class="panel-link" href="/mini-projectTEMP/fitCo/user/workout/index.php">Plan →</a>
+        </li>
+        <?php else: ?>
+        <li class="list-empty">No workout plan assigned yet.</li>
+        <?php endif; ?>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
       </ul>
     </div>
 

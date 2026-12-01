@@ -84,13 +84,21 @@ require __DIR__ . "/../includes/layout-top.php";
           <td><?php echo h($u['linked_gym'] ?? '—'); ?></td>
           <td><span class="badge <?php echo $u['status'] === 'active' ? 'badge--success' : 'badge--error'; ?>"><?php echo h(ucfirst($u['status'])); ?></span></td>
           <td><?php echo fmt_date($u['created_at']); ?></td>
+<<<<<<< HEAD
           <td class="actions-cell"><div class="row-actions">
+=======
+          <td class="row-actions">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
             <form method="post" style="display:inline;" onsubmit="return confirm('<?php echo $u['status'] === 'active' ? 'Suspend' : 'Reactivate'; ?> this account?');">
               <input type="hidden" name="user_id" value="<?php echo (int) $u['user_id']; ?>">
               <input type="hidden" name="action" value="<?php echo $u['status'] === 'active' ? 'suspend' : 'reactivate'; ?>">
               <button type="submit" class="link-btn"><?php echo $u['status'] === 'active' ? 'Suspend' : 'Reactivate'; ?></button>
             </form>
+<<<<<<< HEAD
           </div></td>
+=======
+          </td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         </tr>
       <?php endwhile; ?>
     </tbody>

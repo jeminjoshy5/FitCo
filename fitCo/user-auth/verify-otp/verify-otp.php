@@ -102,13 +102,21 @@ if (isset($_POST['submit']) && !isset($_POST['resend'])) {
             $ecPhone_esc  = mysqli_real_escape_string($con, $data['emergency_contact_phone'] ?? '');
             $pass_esc     = mysqli_real_escape_string($con, $data['password']);
 
+<<<<<<< HEAD
             $insertSql = "INSERT INTO users (full_name, email, mobile, address, emergency_contact_name, emergency_contact_phone, password, status)
+=======
+            $insertSql = "INSERT INTO users (full_name, email, mobile, address, emergency_contact_name, emergency_contact_phone, password)
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
                           VALUES (
                               '$name_esc', '$email_esc', '$mobile_esc',
                               " . ($address_esc !== '' ? "'$address_esc'" : "NULL") . ",
                               " . ($ecName_esc !== '' ? "'$ecName_esc'" : "NULL") . ",
                               " . ($ecPhone_esc !== '' ? "'$ecPhone_esc'" : "NULL") . ",
+<<<<<<< HEAD
                               '$pass_esc', 'active'
+=======
+                              '$pass_esc'
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
                           )";
 
             if (mysqli_query($con, $insertSql)) {
@@ -162,8 +170,12 @@ $secondsLeft = max(0, 300 - (time() - ($_SESSION['otp_time'] ?? time())));
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<<<<<<< HEAD
 <link rel="stylesheet" href="verify-otp.css?v=<?php echo @filemtime(__DIR__ . '/verify-otp.css'); ?>">
 <link rel="stylesheet" href="/mini-projectTEMP/fitCo/assets/auth-polish.css?v=<?php echo @filemtime(__DIR__ . '/../../assets/auth-polish.css'); ?>">
+=======
+<link rel="stylesheet" href="verify-otp.css">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 </head>
 <body>
 

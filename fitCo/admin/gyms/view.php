@@ -91,7 +91,10 @@ $badgeClass = [
     <li class="list-row"><div class="list-main"><span class="list-name">Email</span><span class="list-sub"><?php echo h($gymRow['gym_email']); ?></span></div></li>
     <li class="list-row"><div class="list-main"><span class="list-name">Phone</span><span class="list-sub"><?php echo h($gymRow['gym_mno']); echo $gymRow['gym_alt_mno'] ? ' / ' . h($gymRow['gym_alt_mno']) : ''; ?></span></div></li>
     <li class="list-row"><div class="list-main"><span class="list-name">Address</span><span class="list-sub"><?php echo h($gymRow['gym_address']); ?></span></div></li>
+<<<<<<< HEAD
     <li class="list-row"><div class="list-main"><span class="list-name">District / Place</span><span class="list-sub"><?php echo !empty($gymRow['gym_place']) ? h($gymRow['gym_place'] . ', ' . $gymRow['gym_district']) : '—'; ?></span></div></li>
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     <li class="list-row">
       <div class="list-main">
         <span class="list-name">License document</span>

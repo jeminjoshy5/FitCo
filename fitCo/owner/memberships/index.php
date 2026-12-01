@@ -82,11 +82,19 @@ require __DIR__ . "/../includes/layout-top.php";
             <?php $badges = ['active' => 'badge--success', 'expiring' => 'badge--warn', 'expired' => 'badge--error', 'cancelled' => '']; ?>
             <span class="badge <?php echo $badges[$m['computed']]; ?>"><?php echo h(ucfirst($m['computed'])); ?></span>
           </td>
+<<<<<<< HEAD
           <td class="actions-cell"><div class="row-actions">
             <?php if (in_array($m['computed'], ['expiring', 'expired'], true)): ?>
               <a href="/mini-projectTEMP/fitCo/owner/renewals/renew.php?membership_id=<?php echo (int) $m['membership_id']; ?>">Renew</a>
             <?php endif; ?>
           </div></td>
+=======
+          <td class="row-actions">
+            <?php if (in_array($m['computed'], ['expiring', 'expired'], true)): ?>
+              <a href="/mini-projectTEMP/fitCo/owner/renewals/renew.php?membership_id=<?php echo (int) $m['membership_id']; ?>">Renew</a>
+            <?php endif; ?>
+          </td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         </tr>
       <?php endforeach; ?>
     </tbody>

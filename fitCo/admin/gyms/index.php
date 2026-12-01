@@ -36,7 +36,11 @@ $status = $_GET['status'] ?? 'all';
 $where = "1=1";
 if ($q !== '') {
     $qEsc = esc($con, $q);
+<<<<<<< HEAD
     $where .= " AND (gym_name LIKE '%$qEsc%' OR owner_name LIKE '%$qEsc%' OR gym_email LIKE '%$qEsc%' OR gym_place LIKE '%$qEsc%' OR gym_district LIKE '%$qEsc%')";
+=======
+    $where .= " AND (gym_name LIKE '%$qEsc%' OR owner_name LIKE '%$qEsc%' OR gym_email LIKE '%$qEsc%')";
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 }
 if (in_array($status, ['pending', 'approved', 'rejected', 'suspended'], true)) {
     $where .= " AND status = '" . esc($con, $status) . "'";
@@ -63,7 +67,11 @@ $badgeClass = [
 
 <div class="toolbar reveal" style="animation-delay:0.05s">
   <form method="get">
+<<<<<<< HEAD
     <input class="input" type="text" name="q" placeholder="Search gym, owner, email, place…" value="<?php echo h($q); ?>" style="min-width:240px">
+=======
+    <input class="input" type="text" name="q" placeholder="Search gym, owner, email…" value="<?php echo h($q); ?>" style="min-width:240px">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     <select class="input" name="status" onchange="this.form.submit()">
       <option value="all" <?php echo $status === 'all' ? 'selected' : ''; ?>>All statuses</option>
       <option value="pending" <?php echo $status === 'pending' ? 'selected' : ''; ?>>Pending</option>
@@ -87,7 +95,10 @@ $badgeClass = [
       <tr>
         <th>Gym</th>
         <th>Owner</th>
+<<<<<<< HEAD
         <th>Location</th>
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         <th>Contact</th>
         <th>Status</th>
         <th>Registered</th>
@@ -100,20 +111,29 @@ $badgeClass = [
           <td><a class="table-name" href="view.php?id=<?php echo (int) $g['gym_id']; ?>"><?php echo h($g['gym_name']); ?></a></td>
           <td><?php echo h($g['owner_name']); ?></td>
           <td>
+<<<<<<< HEAD
             <?php if (!empty($g['gym_place'])): ?>
               <div><?php echo h($g['gym_place']); ?></div>
               <div class="table-sub"><?php echo h($g['gym_district']); ?></div>
             <?php else: ?><span class="table-sub">—</span><?php endif; ?>
           </td>
           <td>
+=======
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
             <div><?php echo h($g['gym_email']); ?></div>
             <div class="table-sub"><?php echo h($g['gym_mno']); ?></div>
           </td>
           <td><span class="badge <?php echo $badgeClass[$g['status']] ?? ''; ?>"><?php echo h(ucfirst($g['status'])); ?></span></td>
           <td><?php echo fmt_date($g['created_at']); ?></td>
+<<<<<<< HEAD
           <td class="actions-cell"><div class="row-actions">
             <a href="view.php?id=<?php echo (int) $g['gym_id']; ?>">Review</a>
           </div></td>
+=======
+          <td class="row-actions">
+            <a href="view.php?id=<?php echo (int) $g['gym_id']; ?>">Review</a>
+          </td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         </tr>
       <?php endwhile; ?>
     </tbody>

@@ -11,7 +11,11 @@ if ($member) {
 }
 
 $gyms = [];
+<<<<<<< HEAD
 $r = mysqli_query($con, "SELECT gym_id, gym_name, gym_address, gym_place, gym_district FROM gym WHERE status='approved' ORDER BY gym_name");
+=======
+$r = mysqli_query($con, "SELECT gym_id, gym_name, gym_address FROM gym ORDER BY gym_name");
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 while ($row = mysqli_fetch_assoc($r)) { $gyms[] = $row; }
 
 $errors = [];
@@ -20,11 +24,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $selected_gym_id = (int) ($_POST['gym_id'] ?? 0);
     $email            = trim($_POST['email'] ?? '');
 
+<<<<<<< HEAD
     $gymOk = $selected_gym_id > 0 && mysqli_num_rows(mysqli_query($con, "SELECT gym_id FROM gym WHERE gym_id=$selected_gym_id AND status='approved'")) > 0;
     if (!$gymOk) {
         $errors[] = "Please select your gym.";
     }
     if (!v_email($email)) {
+=======
+    if ($selected_gym_id <= 0) {
+        $errors[] = "Please select your gym.";
+    }
+    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         $errors[] = "Please enter a valid email address.";
     }
 
@@ -77,7 +88,11 @@ require __DIR__ . "/../includes/layout-top.php";
       <option value="">Select a gym…</option>
       <?php foreach ($gyms as $g): ?>
         <option value="<?php echo (int) $g['gym_id']; ?>" <?php echo (isset($_POST['gym_id']) && (int)$_POST['gym_id'] === (int)$g['gym_id']) ? 'selected' : ''; ?>>
+<<<<<<< HEAD
           <?php echo h($g['gym_name']); ?> — <?php echo h(!empty($g['gym_place']) ? $g['gym_place'] . ', ' . $g['gym_district'] : $g['gym_address']); ?>
+=======
+          <?php echo h($g['gym_name']); ?> — <?php echo h($g['gym_address']); ?>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         </option>
       <?php endforeach; ?>
     </select>

@@ -54,7 +54,11 @@ require __DIR__ . "/../includes/layout-top.php";
           <td><?php echo h(ucfirst(str_replace('_',' ',$p['payment_method']))); ?></td>
           <td><span class="badge <?php echo $p['status'] === 'paid' ? 'badge--success' : 'badge--warn'; ?>"><?php echo h(ucfirst($p['status'])); ?></span></td>
           <td class="table-sub"><?php echo h($p['notes'] ?: '—'); ?></td>
+<<<<<<< HEAD
           <td class="actions-cell"><div class="row-actions">
+=======
+          <td class="row-actions">
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
             <?php if ($p['status'] === 'pending'): ?>
               <form method="post">
                 <input type="hidden" name="mark_paid" value="1">
@@ -62,7 +66,11 @@ require __DIR__ . "/../includes/layout-top.php";
                 <button type="submit" style="border:none;background:none;text-decoration:underline;color:var(--success);cursor:pointer;font-size:12.5px;">Mark paid</button>
               </form>
             <?php endif; ?>
+<<<<<<< HEAD
           </div></td>
+=======
+          </td>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         </tr>
       <?php endforeach; ?>
     </tbody>

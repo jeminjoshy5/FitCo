@@ -24,6 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $price = trim($_POST['price'] ?? '');
     $description = trim($_POST['description'] ?? '');
 
+<<<<<<< HEAD
     if (!v_len($plan_name, 2, 100)) $errors[] = "Plan name must be 2-100 characters.";
     if (!ctype_digit((string) $duration_days) || (int) $duration_days < 1 || (int) $duration_days > 1095) $errors[] = "Duration must be a whole number of days between 1 and 1095 (3 years).";
     if (!is_numeric($price) || (float) $price < 1 || (float) $price > 100000 || !preg_match('/^\d+(\.\d{1,2})?$/', $price)) $errors[] = "Price must be between ₹1 and ₹1,00,000 (max 2 decimal places).";
@@ -33,6 +34,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $r = mysqli_query($con, $dupSql);
         if ($r && mysqli_num_rows($r) > 0) $errors[] = "You already have a plan with that name.";
     }
+=======
+    if ($plan_name === '') $errors[] = "Plan name is required.";
+    if (!ctype_digit((string) $duration_days) || (int) $duration_days <= 0) $errors[] = "Duration must be a positive number of days.";
+    if (!is_numeric($price) || (float) $price < 0) $errors[] = "Price must be a valid amount.";
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
 
     if (empty($errors)) {
         $pn = esc($con, $plan_name);
@@ -66,21 +72,37 @@ require __DIR__ . "/../includes/layout-top.php";
 <form class="form-card reveal" method="post">
   <div class="field">
     <label for="plan_name">Plan name *</label>
+<<<<<<< HEAD
     <input class="input" type="text" id="plan_name" name="plan_name" minlength="2" maxlength="100" value="<?php echo h($plan_name); ?>" required>
+=======
+    <input class="input" type="text" id="plan_name" name="plan_name" value="<?php echo h($plan_name); ?>" required>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
   </div>
   <div class="field-row">
     <div class="field">
       <label for="duration_days">Duration (days) *</label>
+<<<<<<< HEAD
       <input class="input" type="number" min="1" max="1095" step="1" id="duration_days" name="duration_days" value="<?php echo h($duration_days); ?>" required>
     </div>
     <div class="field">
       <label for="price">Price (₹) *</label>
       <input class="input" type="number" min="1" max="100000" step="0.01" id="price" name="price" value="<?php echo h($price); ?>" required>
+=======
+      <input class="input" type="number" min="1" id="duration_days" name="duration_days" value="<?php echo h($duration_days); ?>" required>
+    </div>
+    <div class="field">
+      <label for="price">Price (₹) *</label>
+      <input class="input" type="number" min="0" step="0.01" id="price" name="price" value="<?php echo h($price); ?>" required>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
     </div>
   </div>
   <div class="field">
     <label for="description">Description</label>
+<<<<<<< HEAD
     <textarea class="input" id="description" name="description" maxlength="500"><?php echo h($description); ?></textarea>
+=======
+    <textarea class="input" id="description" name="description"><?php echo h($description); ?></textarea>
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
   </div>
   <div class="form-actions">
     <button class="btn btn--primary" type="submit">Save changes</button>

@@ -40,7 +40,11 @@ function renewal_table($rows, $emptyMsg) {
         } else {
             echo '<td><span class="badge badge--warn">' . $d . 'd left</span></td>';
         }
+<<<<<<< HEAD
         echo '<td class="actions-cell"><div class="row-actions"><a href="renew.php?membership_id=' . (int)$m['membership_id'] . '">Renew</a></div></td>';
+=======
+        echo '<td class="row-actions"><a href="renew.php?membership_id=' . (int)$m['membership_id'] . '">Renew</a></td>';
+>>>>>>> 85156aad4c684ba116717fc3ac7764c05fd70b29
         echo '</tr>';
     }
     echo '</tbody></table>';
